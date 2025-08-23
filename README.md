@@ -4,7 +4,18 @@
 
 Discover suitable career paths or skills needed for your desired job — powered by TF‑IDF and lightweight ML models.
 
+<p>
+  <a href="https://github.com/sharmaram25/ML-JobFit"><img alt="GitHub Repo" src="https://img.shields.io/badge/GitHub-ML--JobFit-181717?logo=github" /></a>
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" />
+  <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-1.x-FF4B4B?logo=streamlit&logoColor=white" />
+  <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-555" />
+</p>
+
 <img src="image.png" alt="App home screen" width="100%" />
+
+<p>
+  <b>Built by <a href="#creator">Ram Sharma</a></b> • If this helps, consider ⭐ starring the repo.
+</p>
 
 </div>
 
@@ -126,6 +137,17 @@ pip install -r requirements.txt
 
 - Open http://localhost:8501
 - The sidebar should show “Using pre-trained models from artifacts/” if step 3 completed.
+
+## Creator
+
+Made with care by Ram Sharma.
+
+- LinkedIn: https://www.linkedin.com/in/ram-sharma-20rs02
+- GitHub: https://github.com/sharmaram25
+- Instagram: https://www.instagram.com/ramsharma.25
+- Email: mailto:sharmaram2504@gmail.com
+
+If you find this useful, please share feedback or feature requests. PRs are welcome.
 
 ## Notes for contributors
 
