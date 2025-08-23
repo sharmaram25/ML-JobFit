@@ -83,6 +83,55 @@ Artifacts enable instant startup without training in the app.
 
 Open http://localhost:8501 — if artifacts exist, the app uses them automatically.
 
+## What’s not in this repo (and why)
+
+- Main dataset (`job_skills.csv`): not redistributed. Please download from Kaggle and place next to `app.py`.
+- Trained model artifacts (`artifacts/*.joblib`, `artifacts/meta.json`): ignored by git to keep the repo light. Regenerate locally via `train_models.py`.
+- Virtual environment (`.venv/`), OS/editor files (`.vscode/`, `.idea/`, `.DS_Store`, `Thumbs.db`): ignored by `.gitignore`.
+- Any secrets: none required for local usage.
+
+## Complete setup guide
+
+1) Clone and prepare Python
+
+```powershell
+git clone https://github.com/sharmaram25/ML-JobFit.git
+cd ML-JobFit
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+2) Get the dataset (not included)
+
+- Download “1.3M Linkedin Jobs & Skills (2024)” from Kaggle:
+  https://www.kaggle.com/datasets/asaniczka/1-3m-linkedin-jobs-and-skills-2024
+- Place the chosen CSV as `job_skills.csv` in this folder (alongside `app.py`).
+
+3) (Recommended) Pre-train artifacts for fast startup
+
+```powershell
+# Map columns appropriately; adjust names if your CSV differs
+.\.venv\Scripts\python.exe train_models.py --rows 100000 --data job_skills.csv --title-col job_link --skills-col job_skills
+```
+
+4) Run the app
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+5) Verify
+
+- Open http://localhost:8501
+- The sidebar should show “Using pre-trained models from artifacts/” if step 3 completed.
+
+## Notes for contributors
+
+- Keep large files (datasets/artifacts) out of the repo; `.gitignore` is configured accordingly.
+- If you change public behavior, update this README and consider adding small tests or samples.
+
 ## Usage tips
 
 - Use the sidebar to switch models, tweak K for KMeans, and control training sample size.
