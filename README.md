@@ -11,7 +11,7 @@ Discover suitable career paths or skills needed for your desired job — powered
   <img alt="Platform" src="https://img.shields.io/badge/Platform-Windows%20%7C%20macOS%20%7C%20Linux-555" />
 </p>
 
-<img src="image.png" alt="App home screen" width="100%" />
+<img src="home.png" alt="App home screen" width="100%" />
 
 <p>
   <b>Built by <a href="#creator">Ram Sharma</a></b> • If this helps, consider ⭐ starring the repo.
@@ -47,7 +47,7 @@ Discover suitable career paths or skills needed for your desired job — powered
 app.py                # Streamlit app (UI + logic)
 train_models.py       # Offline training pipeline saving artifacts/
 requirements.txt      # Dependencies
-image.png             # Home screen image (used in this README)
+home.png              # Home screen image (used in this README)
 job_skills.csv        # Your dataset (place next to app.py)
 sample_job_skills.csv # Small sample for quick demo
 artifacts/
