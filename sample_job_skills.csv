@@ -1,0 +1,11 @@
+job_title,industry,experience_level,skills
+Data Scientist,Technology,Mid,"Python, Pandas, NumPy, Scikit-learn, Machine Learning, SQL, TensorFlow"
+Frontend Developer,Technology,Junior,"HTML, CSS, JavaScript, React, Responsive Design, Git"
+Backend Engineer,Technology,Mid,"Java, Spring, REST, SQL, Microservices, Docker, Kubernetes"
+ML Engineer,Technology,Senior,"Python, TensorFlow, PyTorch, MLOps, Docker, Kubernetes, AWS"
+Data Analyst,Finance,Junior,"SQL, Excel, Power BI, Data Visualization, Communication"
+Product Manager,Technology,Mid,"Agile, Roadmap, Stakeholder Management, User Research, Communication"
+Cloud Architect,Technology,Senior,"AWS, Azure, GCP, Terraform, CI/CD, Kubernetes, Security"
+Security Analyst,Security,Mid,"SIEM, IAM, Security, Python, Incident Response, Monitoring"
+Mobile Developer,Technology,Mid,"Kotlin, Swift, Android, iOS, React Native, Git"
+UX Designer,Design,Junior,"Figma, Prototyping, Wireframe, UI, UX, Collaboration"

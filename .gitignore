@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+*.sqlite3
+*.log
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editors/IDE
+.vscode/
+.idea/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Datasets (exclude large/raw)
+job_skills.csv
+data/
+*.parquet
+*.feather
+*.tsv
+*.csv
+!sample_job_skills.csv
+
+# Model artifacts (kept locally; regenerate via train_models.py)
+artifacts/*
+!artifacts/.gitkeep

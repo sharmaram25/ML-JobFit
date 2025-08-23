@@ -1,0 +1,117 @@
+<div align="center">
+
+# ML‑Based Job Fit Analyzer
+
+Discover suitable career paths or skills needed for your desired job — powered by TF‑IDF and lightweight ML models.
+
+<img src="image.png" alt="App home screen" width="100%" />
+
+</div>
+
+## Highlights
+
+- Two focused workflows:
+  - Desired Job → Skills Needed (find key skills for a role)
+  - My Profile → Career Path Suggestions (get role recommendations from your skills)
+- Models: TF‑IDF over skill lists with KMeans, Nearest Neighbors (cosine), and Logistic Regression
+- Visuals: Skill category distribution and a radar‑style skill‑gap chart
+- One‑click CSV report of recommendations + gaps
+- Fast on large CSVs via sampling and Streamlit caching
+- Optional offline training with persisted artifacts for instant startup
+
+## How it works
+
+1. Data ingestion: The app loads `job_skills.csv` (delimiter auto‑detected) and heuristically maps columns.
+   - Job title: accepts `job_title`, `title`, `role`, `position`, `designation`, or `job_link` (URLs are prettified).
+   - Skills: accepts `skills`, `skill_list`, `skills_list`, `required_skills`, `keywords`, `tags`, `competencies`.
+   - Optional: `industry`, `experience_level`.
+2. Vectorization: TF‑IDF is built over comma/semicolon/pipe‑separated skills.
+3. Modeling: Pick one in the sidebar (KMeans / NearestNeighbors / LogReg). For speed, training uses a sampled subset.
+4. Recommendations: From your selected skills, the model returns top roles with match scores + skill gaps.
+5. Persistence: Pre‑trained models (artifacts) are used automatically if present.
+
+## Project structure
+
+```
+app.py                # Streamlit app (UI + logic)
+train_models.py       # Offline training pipeline saving artifacts/
+requirements.txt      # Dependencies
+image.png             # Home screen image (used in this README)
+job_skills.csv        # Your dataset (place next to app.py)
+sample_job_skills.csv # Small sample for quick demo
+artifacts/
+  ├─ vectorizer.joblib
+  ├─ kmeans.joblib
+  ├─ knn.joblib
+  ├─ logreg.joblib
+  └─ meta.json
+```
+
+## Quickstart
+
+1) Create a virtual environment and install dependencies
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+2) Prepare data (dataset not included)
+
+- This repo does NOT include the main dataset. Use the Kaggle dataset:
+  - 1.3M Linkedin Jobs & Skills (2024): https://www.kaggle.com/datasets/asaniczka/1-3m-linkedin-jobs-and-skills-2024
+- Download from Kaggle and place the relevant CSV as `job_skills.csv` next to `app.py`.
+- Skills should be comma/semicolon/pipe separated inside each cell.
+- Column names are detected automatically (see How it works).
+
+3) Train (optional but recommended for production‑like startup)
+
+Artifacts enable instant startup without training in the app.
+
+```powershell
+# Example: map URL titles and skills columns
+.\.venv\Scripts\python.exe train_models.py --rows 100000 --data job_skills.csv --title-col job_link --skills-col job_skills
+```
+
+4) Run the app
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+Open http://localhost:8501 — if artifacts exist, the app uses them automatically.
+
+## Usage tips
+
+- Use the sidebar to switch models, tweak K for KMeans, and control training sample size.
+- In “My Profile → Career Path Suggestions,” start typing to add your skills; the app returns top roles, overlap/missing skills, a radar chart, and a downloadable CSV report.
+- In “Desired Job → Skills Needed,” type or pick a role to view a curated skill list, learning resources, and category breakdown.
+
+## Troubleshooting
+
+- “Artifacts found on disk but failed to load”
+  - Click “Clear app caches and reload” in the sidebar. This flushes Streamlit caches.
+  - Ensure artifacts were created with `train_models.py` in the same environment.
+- “Main dataset could not be used; falling back to sample”
+  - Ensure `job_skills.csv` is next to `app.py` and isn’t locked by another program.
+  - The loader auto‑detects delimiters and commonly used column names, including `job_link` for titles.
+- Duplicate Plotly element ID
+  - Fixed in code by passing unique `key` to charts. If you fork, keep unique keys on repeated charts.
+
+## Tech stack
+
+- Streamlit, pandas, scikit‑learn, plotly
+- Python 3.10+ (tested on Windows with Python 3.13)
+
+## License
+
+This project is for demonstration and educational use.
+
+## Dataset attribution
+
+This project references the public Kaggle dataset “1.3M Linkedin Jobs & Skills (2024)” by asaniczka:
+https://www.kaggle.com/datasets/asaniczka/1-3m-linkedin-jobs-and-skills-2024
+
+The dataset is not redistributed here. Please download it directly from Kaggle and follow its license/terms. Place your chosen CSV as `job_skills.csv` alongside `app.py` before training or running the app.
