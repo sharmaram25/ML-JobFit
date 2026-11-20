@@ -38,6 +38,12 @@ data/
 *.csv
 !sample_job_skills.csv
 
-# Model artifacts (kept locally; regenerate via train_models.py)
+# Model artifacts (kept locally; regenerate with: python -m jobfit build)
 artifacts/*
 !artifacts/.gitkeep
+# the built index is committed so the hosted Streamlit app works without the 670 MB raw dataset
+!artifacts/jobfit_index.joblib
+!artifacts/model_card.json
+
+# Tests
+.pytest_cache/

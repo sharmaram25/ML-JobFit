@@ -1,0 +1,166 @@
+{
+  "app_version": "2.0.0",
+  "index_version": 2,
+  "built_at": "2026-11-20T17:29:19+00:00",
+  "build_seconds": 358.4,
+  "source_file": "job_skills.csv",
+  "n_postings": 1294296,
+  "n_postings_with_role": 922292,
+  "n_skill_keys_raw": 2486668,
+  "n_skills": 86090,
+  "min_skill_df": 19,
+  "n_roles": 2942,
+  "n_roles_recommendable": 2448,
+  "role_coverage": 0.7125819750659819,
+  "n_companies": 92610,
+  "mined_aliases": 431,
+  "evaluation": {
+    "n_test": 20000,
+    "n_train": 1274296,
+    "by_alpha": {
+      "0.0": {
+        "all_skills": {
+          "top1": 0.20085,
+          "top5": 0.39635,
+          "top10": 0.5,
+          "mrr": 0.2864014880952381,
+          "family_top5": 0.56365
+        },
+        "six_skills": {
+          "top1": 0.1264,
+          "top5": 0.2736,
+          "top10": 0.35485,
+          "mrr": 0.19071037698412696,
+          "family_top5": 0.4213
+        }
+      },
+      "0.25": {
+        "all_skills": {
+          "top1": 0.24155,
+          "top5": 0.45345,
+          "top10": 0.5563,
+          "mrr": 0.3339714285714286,
+          "family_top5": 0.6135
+        },
+        "six_skills": {
+          "top1": 0.1574,
+          "top5": 0.327,
+          "top10": 0.4114,
+          "mrr": 0.23071968253968253,
+          "family_top5": 0.47125
+        }
+      },
+      "0.5": {
+        "all_skills": {
+          "top1": 0.28275,
+          "top5": 0.5091,
+          "top10": 0.6084,
+          "mrr": 0.3796460515873016,
+          "family_top5": 0.66025
+        },
+        "six_skills": {
+          "top1": 0.18475,
+          "top5": 0.36735,
+          "top10": 0.4517,
+          "mrr": 0.26235926587301583,
+          "family_top5": 0.51025
+        }
+      },
+      "0.75": {
+        "all_skills": {
+          "top1": 0.32025,
+          "top5": 0.55655,
+          "top10": 0.65335,
+          "mrr": 0.42122724206349205,
+          "family_top5": 0.6983
+        },
+        "six_skills": {
+          "top1": 0.20465,
+          "top5": 0.39555,
+          "top10": 0.4846,
+          "mrr": 0.286407123015873,
+          "family_top5": 0.5372
+        }
+      },
+      "1.0": {
+        "all_skills": {
+          "top1": 0.3373,
+          "top5": 0.5811,
+          "top10": 0.6778,
+          "mrr": 0.44184706349206354,
+          "family_top5": 0.71645
+        },
+        "six_skills": {
+          "top1": 0.21745,
+          "top5": 0.41305,
+          "top10": 0.50465,
+          "mrr": 0.3015977380952381,
+          "family_top5": 0.55145
+        }
+      }
+    },
+    "best_alpha": 1.0,
+    "best": {
+      "all_skills": {
+        "top1": 0.3373,
+        "top5": 0.5811,
+        "top10": 0.6778,
+        "mrr": 0.44184706349206354,
+        "family_top5": 0.71645
+      },
+      "six_skills": {
+        "top1": 0.21745,
+        "top5": 0.41305,
+        "top10": 0.50465,
+        "mrr": 0.3015977380952381,
+        "family_top5": 0.55145
+      }
+    },
+    "baseline_popularity": {
+      "top1": 0.05405,
+      "top5": 0.10555,
+      "top10": 0.13705
+    },
+    "knn": {
+      "all_skills": {
+        "top1": 0.33135,
+        "top5": 0.6139,
+        "top10": 0.70095,
+        "mrr": 0.45186803571428574,
+        "family_top5": 0.7286
+      },
+      "six_skills": {
+        "top1": 0.2699,
+        "top5": 0.52065,
+        "top10": 0.6089,
+        "mrr": 0.3764336507936508,
+        "family_top5": 0.64215
+      },
+      "k": 150,
+      "pool": 60000
+    },
+    "hybrid": {
+      "all_skills": {
+        "top1": 0.42585,
+        "top5": 0.68525,
+        "top10": 0.76325,
+        "mrr": 0.5359993452380952,
+        "family_top5": 0.77805
+      },
+      "six_skills": {
+        "top1": 0.304,
+        "top5": 0.51445,
+        "top10": 0.59935,
+        "mrr": 0.3945055555555555,
+        "family_top5": 0.62285
+      },
+      "k": 150
+    }
+  },
+  "scoring": {
+    "alpha": 1.0,
+    "min_prevalence": 0.02,
+    "core_prevalence": 0.1,
+    "calibration_median": 0.2488589584827423
+  }
+}
